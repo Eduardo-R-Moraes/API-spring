@@ -30,7 +30,15 @@ public class AlunoController {
 
     @GetMapping("/{id}")
     public Aluno getbyid(@PathVariable long id) {
-        return alunoRepo.findById(id).get();
+        Optional<Aluno> resultado = alunoRepo.findById(id);
+
+        if(resultado.isEmpty()) {
+            throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Aluno não encontrado."
+            );
+        }
+
+        return resultado.get();
     }
 
     @PostMapping

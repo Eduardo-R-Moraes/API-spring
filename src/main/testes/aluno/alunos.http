@@ -3,11 +3,9 @@
 GET {{url}}
 
 ### 
-
-GET {{url}}/0
+GET {{url}}/1
 
 ###
-
 POST {{url}}
 Content-Type: application/json
 
@@ -17,8 +15,7 @@ Content-Type: application/json
 }
 
 ### 
-
-PUT {{url}}/0
+PUT {{url}}/1
 Content-Type: application/json
 
 {
@@ -28,5 +25,4 @@ Content-Type: application/json
 
 
 ### 
-
-DELETE {{url}}/0
+DELETE {{url}}/2

@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import application.model.Aluno;
+import application.record.AlunoDTO;
+import application.record.AlunoInsertDTO;
 import application.repository.AlunoRepository;
 
 @RestController
@@ -24,12 +26,13 @@ public class AlunoController {
     private AlunoRepository alunoRepo;
 
     @GetMapping
-    public Iterable<Aluno> getAll() {
-        return alunoRepo.findAll();
+    public Iterable<AlunoDTO> getAll() {
+        // .stream() é uma característica presente apenas no JPARepository
+        return alunoRepo.findAll().stream().map(AlunoDTO::new).toList();
     }
 
     @GetMapping("/{id}")
-    public Aluno getbyid(@PathVariable long id) {
+    public AlunoDTO getbyid(@PathVariable long id) {
         Optional<Aluno> resultado = alunoRepo.findById(id);
 
         if(resultado.isEmpty()) {
@@ -38,16 +41,16 @@ public class AlunoController {
             );
         }
 
-        return resultado.get();
+        return new AlunoDTO(resultado.get());
     }
 
     @PostMapping
-    public Aluno create(@RequestBody Aluno novoAluno) {
-        return alunoRepo.save(novoAluno);
+    public AlunoDTO create(@RequestBody AlunoInsertDTO novoAluno) {
+        return new AlunoDTO(alunoRepo.save(new Aluno(novoAluno)));
     }
 
     @PutMapping("/{id}")
-    public Aluno update(@PathVariable long id, @RequestBody Aluno update) {
+    public AlunoDTO update(@PathVariable long id, @RequestBody AlunoInsertDTO update) {
         Optional<Aluno> aluno = alunoRepo.findById(id);
 
         if (aluno.isEmpty()) {
@@ -56,9 +59,9 @@ public class AlunoController {
             );
         }
 
-        aluno.get().setIdade(update.getIdade());
-        aluno.get().setNome(update.getNome());
-        return alunoRepo.save(aluno.get());
+        aluno.get().setIdade(update.idade());
+        aluno.get().setNome(update.nome());
+        return new AlunoDTO(alunoRepo.save(aluno.get()));
     }
 
     @DeleteMapping("/{id}")
